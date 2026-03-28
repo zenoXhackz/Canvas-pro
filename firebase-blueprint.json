@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "Drawing": {
+      "title": "Drawing",
+      "description": "A user's drawing containing layers and lines.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "layers": { "type": "array" },
+        "lastModified": { "type": "number" }
+      },
+      "required": ["id", "userId", "name", "layers", "lastModified"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Information about a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/drawings/{drawingId}": {
+      "schema": "Drawing",
+      "description": "Collection of user drawings."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile data."
+    }
+  }
+}
